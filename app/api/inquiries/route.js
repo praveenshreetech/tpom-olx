@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { createInquiry } from '@/lib/queries'
+import { sendFast2SmsWhatsApp } from '@/lib/fast2sms'
 
 export async function POST(request) {
   try {
@@ -16,6 +17,21 @@ export async function POST(request) {
       product_id, product_name, product_price, buyer_name, buyer_phone, buyer_email, message,
       contact_method: contact_method || 'form'
     })
+
+    // ── Send Automated Fast2SMS Meta WhatsApp Alert ────────────────────────
+    try {
+      sendFast2SmsWhatsApp({
+        alertType: 'Buyer Enquiry',
+        name: buyer_name,
+        phone: buyer_phone || 'N/A',
+        title: product_name,
+        price: product_price ? `₹${product_price}` : 'N/A',
+        location: 'Inquiry',
+        message: message
+      })
+    } catch (waErr) {
+      console.error('Fast2SMS WhatsApp API trigger error:', waErr)
+    }
 
     // Build WhatsApp message with all buyer details
     const adminWhatsApp = process.env.ADMIN_WHATSAPP
@@ -39,5 +55,5 @@ export async function POST(request) {
     console.error('Inquiry error:', err)
     return NextResponse.json({ error: 'Server error' }, { status: 500 })
   }
-  
+
 }

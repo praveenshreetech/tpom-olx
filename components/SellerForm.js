@@ -100,7 +100,13 @@ export default function SellerForm() {
       }
 
       const res = await fetch('/api/submissions', { method: 'POST', body: fd })
-      if (res.ok) { setState('success') }
+      const data = await res.json()
+      if (res.ok) {
+        setState('success')
+        if (data.waLink) {
+          window.open(data.waLink, '_blank')
+        }
+      }
       else {
         const errData = await res.json().catch(() => ({}))
         setState('error')

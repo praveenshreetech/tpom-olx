@@ -1268,69 +1268,129 @@ export default function AdminDashboard() {
           <div className={styles.tableWrap}>
             {loading ? <p className={styles.loading}>Loading…</p> : submissions.length === 0 ? (
               <p className={styles.empty}>No submissions yet.</p>
-            ) : submissions.map(s => (
-              <div key={s.id} className={styles.subCard}>
-                <div className={styles.subHeader}>
-                  <div className={styles.subInfo}>
-                    <h3 className={styles.subTitle}>{s.product_title}</h3>
-                    <p style={{ display: 'flex', gap: '20px', flexWrap: 'wrap' }}>
-                      <span>by <strong>{s.seller_name}</strong></span>||
-                      <span>{s.seller_phone}</span>||
-                      {s.seller_whatsapp && <span>WA: {s.seller_whatsapp}</span>}||
-                      {s.price && <span>₹{fmt(s.price)}</span>}||
-                      {s.category_name && <span>🏷️ {s.category_name}</span>}||
-                      {s.location && <span>📍 {s.location}</span>}
-                    </p>
-                    {(s.model || s.year || s.kilometers || s.property_type) && (
-                      <p style={{ marginTop: 5, fontSize: 13, color: 'var(--accent, #c8f135)', fontWeight: 600 }}>
-                        {s.property_type && <span>🏠 {s.property_type} · </span>}
-                        {s.category_name === 'Cars' || s.category_name === 'Bikes' ? '🚗 ' : ''}
-                        {s.model} {s.year ? `· ${s.year}` : ''} {s.kilometers ? `· ${fmt(s.kilometers)} km` : ''} {s.ownership ? `· ${s.ownership}` : ''} {s.expected_price ? `· Expected: ₹${fmt(s.expected_price)}` : ''}
-                      </p>
-                    )}
-                    {s.description && <p className={styles.subDesc}>{s.description}</p>}
-                  </div>
-                  {s.image_urls && (
-                    <div className={styles.subImgs}>
-                      {s.image_urls.split(',').slice(0, 2).map((url, i) => (
-                        <div key={i} className={styles.subImgWrapper}>
-                          <img src={url.trim()} alt="" className={styles.subImg} />
-                          {i === 1 && s.image_urls.split(',').length > 2 && (
-                            <div className={styles.imgMoreOverlay}>+{s.image_urls.split(',').length - 2}</div>
-                          )}
-                        </div>
-                      ))}
+            ) : submissions.map(s => {
+              const imageList = (s.image_urls || '').split(',').map(url => url.trim()).filter(Boolean)
+              return (
+                <div key={s.id} className={styles.subCard}>
+                  {/* Header: Title, Category Badge, Price Tag & Status */}
+                  <div className={styles.subHeader}>
+                    <div className={styles.subInfo}>
+                      <div className={styles.subTitleGroup}>
+                        <h3 className={styles.subTitle}>{s.product_title}</h3>
+                        {s.category_name && (
+                          <span className={styles.subCategoryBadge}>🏷️ {s.category_name}</span>
+                        )}
+                        {s.price > 0 && (
+                          <span className={styles.subPriceTag}>₹{fmt(s.price)}</span>
+                        )}
+                      </div>
                     </div>
-                  )}
-                  <div className={styles.subRight}>
-                    <span className={`badge ${statusColors[s.status] || ''}`}>{s.status}</span>
-                    <span className={styles.subDate}>{fmtDate(s.created_at)}</span>
-                    <span className={styles.contactMethod}>{s.contact_method === 'whatsapp' ? '📱 WA' : '📝 Form'}</span>
+                    <div className={styles.subRight}>
+                      <span className={`badge ${statusColors[s.status] || ''}`}>{s.status}</span>
+                      <span className={styles.subDate}>{fmtDate(s.created_at)}</span>
+                      <span className={styles.contactMethod}>
+                        {s.contact_method === 'whatsapp' ? '📱 WA' : '📝 Form'}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Body: Seller Details, Specs, Description & Image Thumbnails */}
+                  <div className={styles.subBody}>
+                    <div className={styles.metaGrid}>
+                      {s.seller_name && (
+                        <span className={styles.metaChip}>
+                          👤 Seller: <strong>{s.seller_name}</strong>
+                        </span>
+                      )}
+                      {s.seller_phone && (
+                        <span className={styles.metaChip}>
+                          📞 {s.seller_phone}
+                        </span>
+                      )}
+                      {s.seller_whatsapp && (
+                        <span className={styles.metaChip}>
+                          💬 WA: {s.seller_whatsapp}
+                        </span>
+                      )}
+                      {s.location && (
+                        <span className={styles.metaChip}>
+                          📍 {s.location}
+                        </span>
+                      )}
+                    </div>
+
+                    {(s.model || s.year || s.kilometers || s.property_type || s.ownership || s.expected_price) && (
+                      <div className={styles.metaGrid}>
+                        <span className={`${styles.metaChip} ${styles.specsChip}`}>
+                          {s.property_type && `🏠 ${s.property_type} `}
+                          {(s.category_name === 'Cars' || s.category_name === 'Bikes') && '🚗 '}
+                          {[
+                            s.model,
+                            s.year ? `Year: ${s.year}` : null,
+                            s.kilometers ? `${fmt(s.kilometers)} km` : null,
+                            s.ownership ? `Owner: ${s.ownership}` : null,
+                            s.expected_price ? `Expected: ₹${fmt(s.expected_price)}` : null,
+                          ].filter(Boolean).join(' · ')}
+                        </span>
+                      </div>
+                    )}
+
+                    {s.description && (
+                      <div className={styles.subDescBox}>
+                        {s.description}
+                      </div>
+                    )}
+
+                    {imageList.length > 0 && (
+                      <div className={styles.subGallery}>
+                        {imageList.slice(0, 5).map((url, i) => {
+                          const isLast = i === 4 && imageList.length > 5
+                          const extraCount = imageList.length - 5
+                          return (
+                            <a
+                              key={i}
+                              href={url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className={styles.subImgWrapper}
+                              title="Click to view full image"
+                            >
+                              <img src={url} alt="" className={styles.subImg} />
+                              {isLast && extraCount > 0 && (
+                                <div className={styles.imgMoreOverlay}>+{extraCount}</div>
+                              )}
+                            </a>
+                          )
+                        })}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Actions */}
+                  <div className={styles.subActions}>
+                    {s.status === 'posted' ? (
+                      <button className="btn btn-primary" disabled
+                        style={{ fontSize: 13, padding: '7px 16px', background: '#22c55e', color: '#fff', fontWeight: 700, opacity: 1, cursor: 'default', borderRadius: 8 }}>
+                        ✅ Product Posted
+                      </button>
+                    ) : (
+                      <button className="btn btn-primary"
+                        style={{ fontSize: 13, padding: '7px 16px', background: 'var(--accent, #c8f135)', color: '#1e293b', fontWeight: 700, borderRadius: 8 }}
+                        onClick={() => setPostSubmission(s)}>📦 Post Product</button>
+                    )}
+                    {s.seller_whatsapp && (
+                      <a href={`https://wa.me/${toWhatsAppNumber(s.seller_whatsapp)}?text=${encodeURIComponent(`Hi ${s.seller_name}! We received your product listing for "${s.product_title}". We'll review and publish it shortly.`)}`}
+                        target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp"
+                        style={{ fontSize: 13, padding: '7px 16px', borderRadius: 8 }}>WhatsApp Seller</a>
+                    )}
+                    {s.status === 'reviewed' && (
+                      <button className="btn btn-primary" style={{ fontSize: 13, padding: '7px 16px', borderRadius: 8 }} onClick={() => updateSubmission(s.id, 'posted')}>Mark Posted</button>
+                    )}
+                    <button className="btn btn-danger" style={{ fontSize: 13, padding: '7px 16px', borderRadius: 8 }} onClick={() => rejectSubmission(s.id)}>Reject & Delete</button>
                   </div>
                 </div>
-                <div className={styles.subActions}>
-                  {s.status === 'posted' ? (
-                    <button className="btn btn-primary" disabled
-                      style={{ fontSize: 13, padding: '7px 14px', background: '#22c55e', color: '#fff', fontWeight: 700, opacity: 1, cursor: 'default' }}>
-                      ✅ Product Posted
-                    </button>
-                  ) : (
-                    <button className="btn btn-primary"
-                      style={{ fontSize: 13, padding: '7px 14px', background: 'var(--accent, #c8f135)', color: '#fff', fontWeight: 700 }}
-                      onClick={() => setPostSubmission(s)}>📦 Post Product</button>
-                  )}
-                  {s.seller_whatsapp && (
-                    <a href={`https://wa.me/${toWhatsAppNumber(s.seller_whatsapp)}?text=${encodeURIComponent(`Hi ${s.seller_name}! We received your product listing for "${s.product_title}". We'll review and publish it shortly.`)}`}
-                      target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp"
-                      style={{ fontSize: 13, padding: '7px 14px' }}>WhatsApp Seller</a>
-                  )}
-                  {s.status === 'reviewed' && (
-                    <button className="btn btn-primary" style={{ fontSize: 13, padding: '7px 14px' }} onClick={() => updateSubmission(s.id, 'posted')}>Mark Posted</button>
-                  )}
-                  <button className="btn btn-danger" style={{ fontSize: 13, padding: '7px 14px' }} onClick={() => rejectSubmission(s.id)}>Reject</button>
-                </div>
-              </div>
-            ))}
+              )
+            })}
           </div>
         )}
 

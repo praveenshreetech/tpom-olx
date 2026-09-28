@@ -7,7 +7,7 @@ import TextType from "@/components/TextType";
 
 const styles = {
   footer: {
-    background: "#c4ab84",
+    background: "#99815c",
     color: "#fff",
     paddingTop: "56px",
     position: "relative",
@@ -175,7 +175,7 @@ const styles = {
   },
 
   bottomBar: {
-    background: "#c4ab84",
+    background: "#99815c",
     padding: "20px 0"
   },
 
