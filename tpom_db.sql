@@ -60,6 +60,8 @@ CREATE TABLE products (
   kilometers INT,
   expected_price DECIMAL(12,2),
   property_type VARCHAR(50),
+  is_featured TINYINT(1) DEFAULT 0,
+  is_urgent TINYINT(1) DEFAULT 0,
 
   created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
   updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -116,6 +118,8 @@ CREATE TABLE seller_submissions (
   kilometers INT,
   expected_price DECIMAL(12,2),
   property_type VARCHAR(50),
+  is_featured TINYINT(1) DEFAULT 0,
+  is_urgent TINYINT(1) DEFAULT 0,
   category_id INT UNSIGNED NULL,
 
   created_at DATETIME DEFAULT CURRENT_TIMESTAMP,

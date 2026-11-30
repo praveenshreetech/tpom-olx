@@ -26,10 +26,10 @@
   --shadow-card: 0 1px 3px rgba(18, 17, 26, 0.06), 0 8px 24px rgba(18, 17, 26, 0.07);
   --shadow-card-hover: 0 4px 8px rgba(18, 17, 26, 0.06), 0 20px 48px rgba(18, 17, 26, 0.12);
 
-  --footer-bg: #15141F;
-  --footer-bg-dark: #0E0D16;
-  --footer-text-soft: #6B6880;
-  --footer-text: #C8943A;
+  --footer-bg: #ffc23c;
+  --footer-bg-dark: #f5b62b;
+  --footer-text-soft: #26242c;
+  --footer-text: #0e0e10;
 
   /* --radius-sm: 8px;
   --radius-md: 14px;

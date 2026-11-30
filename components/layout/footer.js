@@ -7,8 +7,8 @@ import TextType from "@/components/TextType";
 
 const styles = {
   footer: {
-    background: "#99815c",
-    color: "#fff",
+    background: "#ffc23c",
+    color: "#0e0e10",
     paddingTop: "56px",
     position: "relative",
     overflow: "hidden"
@@ -49,50 +49,36 @@ const styles = {
     gap: "4px"
   },
   logoImg: {
-    width: "100px",
-    height: "100px",
-    objectFit: "contain",   // camelCase in JS
+    width: "120px",
+    height: "auto",
+    objectFit: "contain",
     flexShrink: 0
   },
 
-  logoOlx: {
-    fontFamily: "DM Serif Display, serif",
-    fontSize: "32px",
-    fontWeight: "400",
-    lineHeight: "1",
-    color: "#fff",
-    letterSpacing: "-0.02em"
-  },
-
-  logoTm: {
-    fontSize: "11px",
-    color: "#fff",
-    marginTop: "4px",
-    fontWeight: "500"
-  },
-
   tagline: {
-    fontSize: "13.5px",
-    color: "#fff",
+    fontSize: "14px",
+    fontWeight: "700",
+    color: "#1c1b22",
     lineHeight: "1.6",
-    maxWidth: "210px"
+    maxWidth: "230px"
   },
 
   columnTitle: {
-    fontSize: "11px",
-    fontWeight: "700",
+    fontSize: "12px",
+    fontWeight: "900",
     textTransform: "uppercase",
-    letterSpacing: "1.4px",
-    color: "#fff",
-    marginBottom: "4px"
+    letterSpacing: "1.2px",
+    color: "#0e0e10",
+    marginBottom: "8px"
   },
 
   link: {
     fontSize: "14px",
-    color: "#fff",
+    color: "#1c1b22",
+    fontWeight: "700",
     textDecoration: "none",
     lineHeight: "1.5",
-    transition: "color 0.15s ease"
+    transition: "all 0.15s ease"
   },
 
   socialRow: {
@@ -103,15 +89,14 @@ const styles = {
   },
 
   socialBtn: {
-    width: "44px",
-    height: "44px",
+    width: "42px",
+    height: "42px",
     borderRadius: "50%",
-    border: "1px solid rgba(255,255,255,0.2)",
+    border: "1px solid rgba(14, 14, 16, 0.2)",
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
-    backgroundColor: "rgba(255,255,255,0.05)",
-    backgroundImage: "none",
+    backgroundColor: "rgba(14, 14, 16, 0.08)",
     cursor: "pointer",
     transition: "all 0.25s ease-in-out"
   },
@@ -120,18 +105,20 @@ const styles = {
     display: "flex",
     alignItems: "center",
     gap: "12px",
-    background: "rgba(255,255,255,0.07)",
-    border: "1px solid rgba(255,255,255,0.1)",
+    background: "rgba(14, 14, 16, 0.08)",
+    border: "1px solid rgba(14, 14, 16, 0.18)",
     borderRadius: "10px",
-    padding: "11px 15px",
+    padding: "10px 14px",
     textDecoration: "none",
-    color: "#fff"
+    color: "#0e0e10",
+    transition: "background-color 0.2s ease"
   },
 
   appBadgeIcon: {
     fontSize: "18px",
     width: "22px",
-    textAlign: "center"
+    textAlign: "center",
+    color: "#0e0e10"
   },
 
   appBadgeText: {
@@ -140,42 +127,26 @@ const styles = {
   },
 
   appBadgeSmall: {
-    fontSize: "10px",
-    color: "#fff"
+    fontSize: "10.5px",
+    fontWeight: "700",
+    color: "rgba(14, 14, 16, 0.85)"
   },
 
   appBadgeBig: {
     fontSize: "14px",
-    fontWeight: "600"
+    fontWeight: "900",
+    color: "#0e0e10"
   },
 
   divider: {
     border: "none",
-    borderTop: "1px solid rgba(255,255,255,0.06)",
+    borderTop: "1px solid rgba(14, 14, 16, 0.12)",
     margin: "24px 0"
   },
 
-  midSection: {
-    display: "flex",
-    flexWrap: "wrap",
-    gap: "8px",
-    alignItems: "center",
-    maxWidth: "1200px",
-    margin: "0 auto",
-    padding: "0 20px"
-  },
-
-  popularTag: {
-    fontSize: "12px",
-    padding: "5px 14px",
-    borderRadius: "20px",
-    border: "1px solid rgba(255,255,255,0.1)",
-    background: "rgba(255,255,255,0.06)",
-    cursor: "default"
-  },
-
   bottomBar: {
-    background: "#99815c",
+    background: "rgba(0, 0, 0, 0.04)",
+    borderTop: "1px solid rgba(14, 14, 16, 0.1)",
     padding: "20px 0"
   },
 
@@ -187,29 +158,20 @@ const styles = {
     gridTemplateColumns: "1fr auto",
     gridTemplateRows: "auto auto",
     alignItems: "center",
-    gap: "8px"
+    gap: "12px"
   },
+
   poweredText: {
-    fontSize: "12px",
-    color: "#ffff",
+    fontSize: "12.5px",
+    fontWeight: "700",
+    color: "#0e0e10",
     textAlign: "center"
   },
 
   copyright: {
     fontSize: "12.5px",
-    color: "#ffff"
-  },
-
-  legalLinks: {
-    display: "flex",
-    flexWrap: "wrap",
-    gap: "6px"
-  },
-
-  legalLink: {
-    fontSize: "12.5px",
-    padding: "2px 8px",
-    textDecoration: "none"
+    fontWeight: "700",
+    color: "#1c1b22"
   },
 
   flagRow: {
@@ -217,18 +179,14 @@ const styles = {
     alignItems: "center",
     gap: "8px",
     fontSize: "12.5px",
-    color: "#ffff"
+    fontWeight: "700",
+    color: "#1c1b22"
   }
 };
 
-const popularSearches = [
-  "Mobile Phones", "Cars", "Bikes", "Laptops", "Houses for Rent",
-  "Jobs", "Furniture", "Electronics", "Clothes", "Refrigerators",
-];
-
 const footerLinks = {
   "OUR SERVICES": ["Buy Products", "Sell Products", "Product Listings", "Secure Payments", "Customer Support"],
-  "SUPPORT": ["Help Center", "Safety Tips", "Report a Issue", "Privacy Policy", "Contact Us"],
+  "SUPPORT": ["Help Center", "Safety Tips", "Report an Issue", "Privacy Policy", "Contact Us"],
 };
 
 const socialIcons = [
@@ -251,25 +209,6 @@ const socialIcons = [
       </svg>
     )
   },
-  // {
-  //   title: "Youtube",
-  //   link: "https://www.youtube.com/channel/UC4J_ltCuCr4ZDM0krL23nbg",
-  //   style: {
-  //     backgroundColor: "#FF0000",
-  //     borderColor: "#FF0000",
-  //   },
-  //   hoverStyle: {
-  //     backgroundColor: "#cc0000",
-  //     borderColor: "#cc0000",
-  //     transform: "translateY(-3px)",
-  //     boxShadow: "0 4px 12px rgba(255, 0, 0, 0.4)",
-  //   },
-  //   icon: (
-  //     <svg width="20" height="20" viewBox="0 0 24 24" fill="#ffffff">
-  //       <path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.518 3.5 12 3.5 12 3.5s-7.518 0-9.388.553a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 0 0 2.11 2.11c1.87.553 9.388.553 9.388.553s7.518 0 9.388-.553a3.003 3.003 0 0 0 2.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
-  //     </svg>
-  //   )
-  // },
   {
     title: "Instagram",
     link: "https://www.instagram.com/tpommadurai?igsh=MWk0ZzQwdnp3NTR0dQ==",
@@ -295,7 +234,6 @@ const socialIcons = [
 
 export default function OLXFooter() {
   const [hoveredLink, setHoveredLink] = useState(null);
-  const [hoveredTag, setHoveredTag] = useState(null);
   const [hoveredSocial, setHoveredSocial] = useState(null);
   const [hoveredBadge, setHoveredBadge] = useState(null);
 
@@ -314,7 +252,6 @@ export default function OLXFooter() {
     document.head.appendChild(style);
     return () => document.head.removeChild(style);
   }, []);
-
 
   return (
     <footer style={styles.footer}>
@@ -336,7 +273,8 @@ export default function OLXFooter() {
           </p>
           <div style={styles.socialRow}>
             {socialIcons.map((s) => (
-              <a target="_blank"
+              <a
+                target="_blank"
                 rel="noopener noreferrer"
                 key={s.title}
                 href={s.link}
@@ -365,7 +303,9 @@ export default function OLXFooter() {
                 href="#"
                 style={{
                   ...styles.link,
-                  color: hoveredLink === link ? "#ffffff" : "#fff",
+                  color: hoveredLink === link ? "#000000" : "#1c1b22",
+                  transform: hoveredLink === link ? "translateX(3px)" : "none",
+                  fontWeight: hoveredLink === link ? "800" : "700",
                 }}
                 onMouseEnter={() => setHoveredLink(link)}
                 onMouseLeave={() => setHoveredLink(null)}
@@ -380,7 +320,7 @@ export default function OLXFooter() {
         <div style={styles.appColumn} className="olx-app-col">
           <p style={styles.columnTitle}>Get the App</p>
           {[
-            { icon: "", store: "App Store", sub: "Download on the" },
+            { icon: "", store: "App Store", sub: "Download on the" },
             { icon: "▶", store: "Google Play", sub: "Get it on" },
           ].map((app) => (
             <a
@@ -390,8 +330,8 @@ export default function OLXFooter() {
                 ...styles.appBadge,
                 backgroundColor:
                   hoveredBadge === app.store
-                    ? "rgba(255,255,255,0.12)"
-                    : "rgba(255,255,255,0.07)",
+                    ? "rgba(14, 14, 16, 0.16)"
+                    : "rgba(14, 14, 16, 0.08)",
               }}
               onMouseEnter={() => setHoveredBadge(app.store)}
               onMouseLeave={() => setHoveredBadge(null)}
@@ -409,7 +349,6 @@ export default function OLXFooter() {
       {/* Bottom bar */}
       <div style={styles.bottomBar}>
         <div style={styles.bottomInner}>
-
           <span style={styles.copyright}>
             © {new Date().getFullYear()} tpom Group. All rights reserved.
           </span>
@@ -430,6 +369,7 @@ export default function OLXFooter() {
                 href="https://shreetechhub.com"
                 target="_blank"
                 rel="noopener noreferrer"
+                style={{ color: "#0e0e10", textDecoration: "none" }}
               >
                 <TextType
                   text={[
@@ -444,7 +384,6 @@ export default function OLXFooter() {
               </a>
             </p>
           </div>
-
         </div>
       </div>
     </footer>

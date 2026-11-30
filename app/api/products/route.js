@@ -6,7 +6,7 @@ export async function GET(request) {
   const category = searchParams.get('category')
   const search = searchParams.get('search')
   const property_type = searchParams.get('type')
-  const limit = parseInt(searchParams.get('limit') || '20')
+  const limit = parseInt(searchParams.get('limit') || '50')
   const offset = parseInt(searchParams.get('offset') || '0')
 
   try {
