@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation'
 import { getProductById } from '@/lib/queries'
+import { getAdminWhatsAppNumber } from '@/lib/fast2sms'
 import InquiryForm from '@/components/InquiryForm'
 import styles from './page.module.css'
 import ProductGallery from '@/components/ProductGallery'
@@ -16,7 +17,7 @@ export default async function ProductPage({ params }) {
   const product = await getProductById(id)
   if (!product) notFound()
 
-  const adminWA = process.env.NEXT_PUBLIC_ADMIN_WHATSAPP || ''
+  const adminWA = getAdminWhatsAppNumber()
   const waMsg  = encodeURIComponent(
     `Hi! I'm interested in: *${product.title}*\nPrice: ₹${Number(product.price).toLocaleString('en-IN')}\nProduct ID: ${product.id}`
   )

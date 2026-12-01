@@ -1,10 +1,12 @@
 import SellerForm from '@/components/SellerForm'
+import { getAdminWhatsAppNumber } from '@/lib/fast2sms'
 import styles from './page.module.css'
 
+export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Sell With Us — Marketplace' }
 
 export default function ContactPage() {
-  const adminWA = process.env.NEXT_PUBLIC_ADMIN_WHATSAPP || ''
+  const adminWA = getAdminWhatsAppNumber()
   const waMsg = encodeURIComponent(
     `Hi! I want to list my product on your Marketplace.\n\nProduct: \nProduct Description: \nPrice: \nLocation: \nPhone: \nImages:`
   )

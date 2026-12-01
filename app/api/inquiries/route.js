@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { createInquiry } from '@/lib/queries'
-import { sendFast2SmsWhatsApp } from '@/lib/fast2sms'
+import { sendFast2SmsWhatsApp, getAdminWhatsAppNumber } from '@/lib/fast2sms'
 
 export async function POST(request) {
   try {
@@ -20,7 +20,7 @@ export async function POST(request) {
 
     // ── Send Automated Fast2SMS Meta WhatsApp Alert ────────────────────────
     try {
-      sendFast2SmsWhatsApp({
+      await sendFast2SmsWhatsApp({
         alertType: 'Buyer Enquiry',
         name: buyer_name,
         phone: buyer_phone || 'N/A',
@@ -34,7 +34,7 @@ export async function POST(request) {
     }
 
     // Build WhatsApp message with all buyer details
-    const adminWhatsApp = process.env.ADMIN_WHATSAPP
+    const adminWhatsApp = getAdminWhatsAppNumber()
     const waText = `
 🛒 *New Buyer Inquiry*
 
@@ -48,7 +48,9 @@ export async function POST(request) {
     _Inquiry ID: #${id}_
         `.trim()
 
-    const waLink = `https://wa.me/${adminWhatsApp}?text=${encodeURIComponent(waText)}`
+    const waLink = adminWhatsApp
+      ? `https://wa.me/${adminWhatsApp}?text=${encodeURIComponent(waText)}`
+      : null
 
     return NextResponse.json({ success: true, id, waLink }, { status: 201 })
   } catch (err) {

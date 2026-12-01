@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { createSubmission } from '@/lib/queries'
 import { uploadImages } from '@/lib/uploadImages'   // ← use Cloudinary uploader
-import { sendFast2SmsWhatsApp } from '@/lib/fast2sms'
+import { sendFast2SmsWhatsApp, getAdminWhatsAppNumber } from '@/lib/fast2sms'
 
 export async function POST(request) {
   try {
@@ -59,7 +59,7 @@ export async function POST(request) {
 
     // ── Send Automated Fast2SMS Meta WhatsApp Alert ────────────────────────
     try {
-      sendFast2SmsWhatsApp({
+      await sendFast2SmsWhatsApp({
         alertType: 'Seller Submission',
         name: fields.seller_name,
         phone: fields.seller_phone,
@@ -73,7 +73,7 @@ export async function POST(request) {
     }
 
     // ── Build direct WhatsApp link ─────────────────────────────────────────
-    const adminWhatsApp = process.env.ADMIN_WHATSAPP || '919487269305'
+    const adminWhatsApp = getAdminWhatsAppNumber()
     const waText = `
 🛒 *New Seller Submission*
 
@@ -88,7 +88,9 @@ export async function POST(request) {
 _Submission ID: #${id}_
     `.trim()
 
-    const waLink = `https://wa.me/${adminWhatsApp}?text=${encodeURIComponent(waText)}`
+    const waLink = adminWhatsApp
+      ? `https://wa.me/${adminWhatsApp}?text=${encodeURIComponent(waText)}`
+      : null
 
     return NextResponse.json({ success: true, id, waLink }, { status: 201 })
 

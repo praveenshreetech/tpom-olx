@@ -108,9 +108,8 @@ export default function SellerForm() {
         }
       }
       else {
-        const errData = await res.json().catch(() => ({}))
         setState('error')
-        setError(errData.detail || 'Something went wrong. Please try WhatsApp instead.')
+        setError(data?.detail || data?.error || 'Something went wrong. Please try WhatsApp instead.')
       }
     } catch (err) {
       setState('error')

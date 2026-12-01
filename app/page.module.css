@@ -368,12 +368,12 @@
 
 .featuredInner {
   display: flex;
-  height: 200px;
+  height: 400px;
 }
 
 .featuredImgWrap {
   width: 44%;
-  height: 200px;
+  height: 400px;
   position: relative;
   overflow: hidden;
   background: #f3f4f6;
