@@ -472,7 +472,7 @@
 /* ── 3-Column Product Grid ── */
 .cardsGrid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
 }
 
@@ -736,7 +736,7 @@
   }
 
   .cardsGrid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -758,7 +758,36 @@
   }
 
   .cardsGrid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .cardBody {
+    padding: 10px;
+  }
+
+  .cardTitle {
+    font-size: 13px;
+    margin-bottom: 6px;
+  }
+
+  .cardPricePill {
+    font-size: 11px;
+    padding: 2.5px 7px;
+    bottom: 6px;
+    right: 6px;
+  }
+
+  .badgeUrgent,
+  .badgeSold {
+    font-size: 8.5px;
+    padding: 2px 5px;
+    top: 6px;
+    left: 6px;
+  }
+
+  .cardLoc {
+    font-size: 11px;
   }
 }
 

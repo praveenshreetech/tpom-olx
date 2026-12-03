@@ -3,7 +3,7 @@ import { useState, useEffect, useCallback, useRef } from 'react'
 import Image from 'next/image'
 import styles from './page.module.css'
 
-const TABS = ['Overview', 'Products', 'Submissions', 'Inquiries', 'Banner Needs', 'Banner Support']
+const TABS = ['Overview', 'Products', 'Submissions', 'Inquiries', 'Need Requests', 'Banner Needs', 'Banner Support']
 
 const statusColors = {
   new: 'badge-new-item', reviewed: 'badge-sold', posted: 'badge-active',
@@ -1059,6 +1059,7 @@ export default function AdminDashboard() {
   const [stats, setStats] = useState(null)
   const [submissions, setSubmissions] = useState([])
   const [inquiries, setInquiries] = useState([])
+  const [needs, setNeeds] = useState([])
   const [products, setProducts] = useState([])
   const [categories, setCategories] = useState([])
   const [showAddProduct, setShowAddProduct] = useState(false)
@@ -1090,6 +1091,17 @@ export default function AdminDashboard() {
     setLoading(false)
   }, [])
 
+  const fetchNeeds = useCallback(async () => {
+    setLoading(true)
+    try {
+      const r = await fetch('/api/admin/needs')
+      const d = await r.json()
+      setNeeds(d.needs || [])
+    } finally {
+      setLoading(false)
+    }
+  }, [])
+
   const fetchProducts = useCallback(async () => {
     setLoading(true)
     const r = await fetch('/api/admin/products')
@@ -1109,6 +1121,7 @@ export default function AdminDashboard() {
   useEffect(() => {
     if (tab === 'Submissions') { fetchSubmissions(); fetchCategories() }
     else if (tab === 'Inquiries') fetchInquiries()
+    else if (tab === 'Need Requests') fetchNeeds()
     else if (tab === 'Products') fetchProducts()
     else if (tab === 'Banner Needs' || tab === 'Banner Support') fetchBanners()
   }, [tab])
@@ -1130,6 +1143,17 @@ export default function AdminDashboard() {
   const updateInquiry = async (id, status) => {
     await fetch(`/api/admin/inquiries/${id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ status }) })
     fetchInquiries(); fetchStats()
+  }
+
+  const updateNeedStatus = async (id, status) => {
+    await fetch(`/api/admin/needs/${id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ status }) })
+    fetchNeeds(); fetchStats()
+  }
+
+  const deleteNeed = async (id) => {
+    if (!confirm('Delete this need request?')) return
+    await fetch(`/api/admin/needs/${id}`, { method: 'DELETE' })
+    fetchNeeds(); fetchStats()
   }
 
   const updateProductStatus = async (id, status) => {
@@ -1196,6 +1220,7 @@ export default function AdminDashboard() {
               {t}
               {t === 'Submissions' && stats?.new_submissions > 0 && <span className={styles.navBadge}>{stats.new_submissions}</span>}
               {t === 'Inquiries' && stats?.new_inquiries > 0 && <span className={styles.navBadge}>{stats.new_inquiries}</span>}
+              {t === 'Need Requests' && stats?.new_needs > 0 && <span className={styles.navBadge}>{stats.new_needs}</span>}
             </button>
           ))}
         </nav>
@@ -1220,6 +1245,7 @@ export default function AdminDashboard() {
                 { label: 'Active Listings', value: stats?.total_products ?? '…' },
                 { label: 'New Submissions', value: stats?.new_submissions ?? '…' },
                 { label: 'New Inquiries', value: stats?.new_inquiries ?? '…' },
+                { label: 'Need Requests', value: stats?.new_needs ?? '…' },
                 { label: 'Total Views', value: stats ? fmt(stats.total_views) : '…' },
               ].map(s => (
                 <div key={s.label} className={styles.statCard}>
@@ -1232,6 +1258,7 @@ export default function AdminDashboard() {
               {[
                 { label: 'Review Submissions', tab: 'Submissions', count: stats?.new_submissions },
                 { label: 'Handle Inquiries', tab: 'Inquiries', count: stats?.new_inquiries },
+                { label: 'Need Requests', tab: 'Need Requests', count: stats?.new_needs },
                 { label: 'Manage Products', tab: 'Products', count: stats?.total_products },
               ].map(q => (
                 <button key={q.tab} className={styles.quickCard} onClick={() => setTab(q.tab)}>
@@ -1429,6 +1456,85 @@ export default function AdminDashboard() {
                   {inq.status !== 'closed' && (
                     <button className="btn btn-danger" style={{ fontSize: 13, padding: '7px 14px' }} onClick={() => updateInquiry(inq.id, 'closed')}>Close</button>
                   )}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* ── NEED REQUESTS ── */}
+        {tab === 'Need Requests' && (
+          <div className={styles.tableWrap}>
+            {loading ? <p className={styles.loading}>Loading…</p> : needs.length === 0 ? (
+              <p className={styles.empty}>No need requests yet.</p>
+            ) : needs.map(n => (
+              <div key={n.id} className={styles.subCard}>
+                <div className={styles.subHeader}>
+                  <div style={{ display: 'flex', gap: 14, alignItems: 'center', minWidth: 0 }}>
+                    {n.banner_image && (
+                      <img
+                        src={n.banner_image}
+                        alt={n.live_banner_title || n.banner_title || 'Tpom Need'}
+                        style={{ width: 64, height: 64, borderRadius: 10, objectFit: 'cover', flexShrink: 0, border: '1px solid #ddd' }}
+                      />
+                    )}
+                    <div style={{ minWidth: 0 }}>
+                      <h3 className={styles.subTitle}>{n.live_banner_title || n.banner_title || 'Tpom Need Request'}</h3>
+                      <div className={styles.metaGrid} style={{ marginTop: 6 }}>
+                        <span className={styles.metaChip}>👤 <strong>{n.name}</strong></span>
+                        <span className={styles.metaChip}>📞 {n.phone}</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div className={styles.subRight}>
+                    <span className={`badge ${statusColors[n.status] || ''}`}>{n.status}</span>
+                    <span className={styles.subDate}>{fmtDate(n.created_at)}</span>
+                  </div>
+                </div>
+
+                {n.message && (
+                  <div className={styles.subBody}>
+                    <div className={styles.subDescBox}>{n.message}</div>
+                  </div>
+                )}
+
+                <div className={styles.subActions}>
+                  {n.phone && (
+                    <a
+                      href={`https://wa.me/${toWhatsAppNumber(n.phone)}?text=${encodeURIComponent(`Hi ${n.name}! Thanks for contacting TPOM regarding "${n.live_banner_title || n.banner_title || 'Tpom Needs'}".`)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-whatsapp"
+                      style={{ fontSize: 13, padding: '7px 14px' }}
+                    >
+                      WhatsApp User
+                    </a>
+                  )}
+                  {n.status === 'new' && (
+                    <button
+                      className="btn btn-outline"
+                      style={{ fontSize: 13, padding: '7px 14px' }}
+                      onClick={() => updateNeedStatus(n.id, 'contacted')}
+                    >
+                      Mark Contacted
+                    </button>
+                  )}
+                  {n.status !== 'closed' && (
+                    <button
+                      className="btn btn-outline"
+                      style={{ fontSize: 13, padding: '7px 14px' }}
+                      onClick={() => updateNeedStatus(n.id, 'closed')}
+                    >
+                      Close
+                    </button>
+                  )}
+                  <button
+                    className="btn btn-danger"
+                    style={{ fontSize: 13, padding: '7px 14px' }}
+                    onClick={() => deleteNeed(n.id)}
+                  >
+                    🗑 Delete
+                  </button>
                 </div>
               </div>
             ))}

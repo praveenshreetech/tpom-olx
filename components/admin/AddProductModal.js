@@ -4,6 +4,7 @@ import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
+import { getProductHref } from '@/lib/slug';
 import toast from 'react-hot-toast';
 
 const STATUSES = ['ALL', 'PENDING', 'APPROVED', 'REJECTED'];
@@ -252,7 +253,7 @@ function EditModal({ product, categories, onClose, onSaved }) {
                 border:'1px solid #d1d5db', cursor:'pointer', fontSize:14 }}>
               Cancel
             </button>
-            <Link href={`/products/${product.id}`} target="_blank"
+            <Link href={getProductHref(product)} target="_blank"
               style={{ marginLeft:'auto', fontSize:12, color:'#3b82f6', textDecoration:'none' }}>
               👁️ View on site →
             </Link>
@@ -395,7 +396,7 @@ function AdminProductsContent() {
                             : <div className="w-full h-full flex items-center justify-center">📦</div>}
                         </div>
                         <div className="min-w-0">
-                          <Link href={`/products/${p.id}`} target="_blank"
+                          <Link href={getProductHref(p)} target="_blank"
                             className="font-medium text-gray-900 hover:text-primary-600 truncate block max-w-[180px]">
                             {p.title}
                           </Link>

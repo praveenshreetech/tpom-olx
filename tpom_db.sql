@@ -171,6 +171,24 @@ CREATE TABLE banners (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- ========================
+-- 8. NEED REQUESTS (TPOM NEEDS POPUP)
+-- ========================
+CREATE TABLE need_requests (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  banner_id INT UNSIGNED NULL,
+  banner_title VARCHAR(200),
+  name VARCHAR(100) NOT NULL,
+  phone VARCHAR(20) NOT NULL,
+  message TEXT NOT NULL,
+  status ENUM('new','contacted','closed') DEFAULT 'new',
+  admin_notes TEXT,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_need_status (status),
+  INDEX idx_need_created (created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- ========================
 -- SEED DATA
 -- ========================
 INSERT INTO admins (name, email, password_hash)

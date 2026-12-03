@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
+import { getProductHref } from '@/lib/slug'
 import styles from '@/app/page.module.css'
 
 export default function ProductSection({ initialProducts = [], categories = [], searchParam }) {
@@ -209,7 +210,7 @@ export default function ProductSection({ initialProducts = [], categories = [], 
                 {/* ── Featured Highlight Hero Card ── */}
                 {featuredProduct && (
                   <Link
-                    href={`/products/${featuredProduct.id}`}
+                    href={getProductHref(featuredProduct)}
                     className={styles.featuredCard}
                   >
                     <div className={styles.featuredInner}>
@@ -279,7 +280,7 @@ export default function ProductSection({ initialProducts = [], categories = [], 
                     return (
                       <Link
                         key={p.id}
-                        href={`/products/${p.id}`}
+                        href={getProductHref(p)}
                         className={styles.cardItem}
                         style={isSold ? { opacity: 0.85 } : {}}
                       >

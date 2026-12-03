@@ -4,10 +4,11 @@ import { getAdminWhatsAppNumber } from '@/lib/fast2sms'
 import InquiryForm from '@/components/InquiryForm'
 import styles from './page.module.css'
 import ProductGallery from '@/components/ProductGallery'
+import ShareButton from '@/components/ShareButton'
 
 export async function generateMetadata({ params }) {
   const { id } = await params
-  const product = await getProductById(id)
+  const product = await getProductById(id, { incrementViews: false })
   if (!product) return { title: 'Not Found' }
   return { title: `${product.title} — Marketplace` }
 }
@@ -37,7 +38,14 @@ export default async function ProductPage({ params }) {
 
           {/* Details */}
           <div className={styles.details}>
-            {product.category && <span className={styles.catLabel}>{product.category}</span>}
+            <div className={styles.detailsTopRow}>
+              {product.category ? (
+                <span className={styles.catLabel}>{product.category}</span>
+              ) : (
+                <span />
+              )}
+              <ShareButton title={product.title} price={product.price} />
+            </div>
             <h1 className={styles.title}>
               {product.title}
               {product.status === 'sold' && (
